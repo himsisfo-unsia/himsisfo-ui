@@ -1,0 +1,117 @@
+/* --------------------------------------------------------------------------
+   1. Tokens
+   -------------------------------------------------------------------------- */
+:root {
+  color-scheme: light;
+
+  /* Brand palette — tetap, tidak berubah antar tema */
+  --c-cyan-500: #06b6d4;
+  --c-cyan-400: #22d3ee;
+  --c-violet-500: #a855f7;
+  --c-violet-400: #c084fc;
+  --c-mint-500: #2dd4bf;
+  --c-mint-400: #5eead4;
+  --c-lime-500: #a3e635;
+  --c-lime-400: #bef264;
+  --c-navy-900: #0b1f3a;
+  --c-navy-800: #0e2748;
+  --c-navy-700: #12325a;
+  --c-navy-line: #1e3a5f;
+  --c-ice: #f8fafc;
+  --c-cloud: #cbd5e1;
+  --c-ink: #0f172a;
+
+  /* Semantic — light mode */
+  --bg: #f8fafc;
+  --bg-alt: #eef3f8;
+  --bg-deep: #e6eef6;
+  --surface: #ffffff;
+  --surface-2: #f1f5f9;
+  --surface-3: #e2e8f0;
+  --text: #0f172a;
+  --text-2: #475569;
+  --text-3: #64748b;
+  --line: #e2e8f0;
+  --line-2: #cbd5e1;
+  --accent: #06b6d4;
+  --accent-strong: #0e7490;
+  --accent-2: #7c3aed;
+  --accent-3: #0f766e;
+  --link: #0e7490;
+  --lime: #a3e635;
+  --lime-soft: rgba(163, 230, 53, 0.42);
+  --lime-text: #3f6212;
+  --focus: #0e7490;
+  --on-lime: #0b1f3a;
+  --glass: rgba(255, 255, 255, 0.72);
+  --shadow-sm: 0 1px 2px rgba(11, 31, 58, 0.05), 0 8px 24px -16px rgba(11, 31, 58, 0.18);
+  --shadow-md: 0 2px 4px rgba(11, 31, 58, 0.04), 0 24px 48px -24px rgba(11, 31, 58, 0.24);
+  --shadow-lg: 0 40px 80px -32px rgba(11, 31, 58, 0.35);
+
+  /* Fixed dark surfaces (hero, footer, pita gelap) */
+  --navy: #0b1f3a;
+  --navy-2: #0e2748;
+  --navy-3: #12325a;
+  --navy-line: #1e3a5f;
+  --ice: #f8fafc;
+  --cloud: #cbd5e1;
+  --sky: #22d3ee;
+  --orchid: #c084fc;
+  --aqua: #5eead4;
+
+  /* Typography */
+  --font-display: "Space Grotesk", "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-body: "Plus Jakarta Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, "Cascadia Code", monospace;
+
+  /* Shape & rhythm */
+  --r-xs: 8px;
+  --r-sm: 12px;
+  --r-md: 18px;
+  --r-lg: 24px;
+  --r-xl: 32px;
+  --r-pill: 999px;
+  --container: 1240px;
+  --header-h: 74px;
+  --ease: cubic-bezier(0.22, 0.75, 0.25, 1);
+}
+
+[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #0b1f3a;
+  --bg-alt: #091a33;
+  --bg-deep: #071528;
+  --surface: #0f2748;
+  --surface-2: #132e53;
+  --surface-3: #1b3a63;
+  --text: #f8fafc;
+  --text-2: #cbd5e1;
+  --text-3: #94a3b8;
+  --line: #1e3a5f;
+  --line-2: #2b4c76;
+  --accent: #22d3ee;
+  --accent-strong: #22d3ee;
+  --accent-2: #c084fc;
+  --accent-3: #5eead4;
+  --link: #22d3ee;
+  --lime-soft: rgba(163, 230, 53, 0.22);
+  --lime-text: #a3e635;
+  --focus: #a3e635;
+  --glass: rgba(11, 31, 58, 0.72);
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.25), 0 12px 28px -18px rgba(0, 0, 0, 0.6);
+  --shadow-md: 0 2px 4px rgba(0, 0, 0, 0.2), 0 28px 56px -28px rgba(0, 0, 0, 0.7);
+  --shadow-lg: 0 40px 90px -32px rgba(0, 0, 0, 0.75);
+}
+
+
+@theme inline {
+  --color-brand: var(--navy);
+  --color-action: var(--c-lime-500);
+  --color-ink: var(--text);
+  --color-panel: var(--surface);
+  --color-muted: var(--text-2);
+  --color-highlight: var(--aqua);
+  --radius-card: var(--r-md);
+  --font-heading: var(--font-display);
+  --font-sans: var(--font-body);
+}

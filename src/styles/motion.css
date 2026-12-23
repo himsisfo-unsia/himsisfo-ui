@@ -1,0 +1,21 @@
+/* Native page transitions when available. Local files use a short entrance. */
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition { navigation: auto; }
+  :root { --page-duration: 200ms; }
+  .site-header { view-transition-name: site-header; }
+  ::view-transition-group(root),
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    animation-duration: var(--page-duration);
+    animation-timing-function: ease-out;
+  }
+  ::view-transition-group(site-header) { animation: none; z-index: 1; }
+  ::view-transition-old(site-header) { display: none; }
+  ::view-transition-new(site-header) { animation: none; mix-blend-mode: normal; }
+  /* Keep the shell still. Only the incoming text and panel fade in. */
+  html.page-enter .menu-layout,
+  html.page-enter main:not(:has(> .menu-hero)) {
+    animation: page-arrive var(--page-duration) ease-out;
+  }
+  @keyframes page-arrive { from { opacity: .82; } to { opacity: 1; } }
+}
