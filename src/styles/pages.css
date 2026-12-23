@@ -1996,8 +1996,8 @@
 }
 @media(max-width:480px) {
   .menu-summary { font-size:1rem; min-height:0; }
-  .menu-actions .btn { padding-inline:16px; font-size:.825rem; }
-  .menu-actions a:not(.btn) { font-size:.8rem; }
+
+  .menu-actions a:not(.btn) { font-size:.875rem; }
 }
 
 /* On narrow screens the second column becomes a separate content panel. */
@@ -2005,12 +2005,12 @@
   .menu-hero { background:var(--bg); }
   .menu-layout { width:100%; padding:0 0 24px; gap:24px; }
   .menu-copy {
-    padding:36px max(18px, calc((100% - var(--container)) / 2));
+    padding:36px max(var(--gutter), calc((100% - var(--container)) / 2));
     background:radial-gradient(ellipse at 90% 100%,var(--navy-3),transparent 72%),var(--navy);
   }
   .menu-layout > aside {
     margin-inline:auto;
-    width:min(100% - 36px,var(--container));
+    width:min(100% - 2 * var(--gutter),var(--container));
     background:var(--navy-2);
   }
 }
@@ -2029,7 +2029,7 @@
 }
 @media (max-width: 480px) {
   .menu-actions { gap: 6px 12px; }
-  .menu-actions .btn { min-height: 46px; }
+  .menu-actions .btn { min-height: 46px; font-size: .9rem; }
   .page-hero .container > a:first-child { display: inline-flex; align-items: center; min-height: 44px; }
 }
 
