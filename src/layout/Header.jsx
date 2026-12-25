@@ -3,8 +3,8 @@ import { LinkButton } from '../components/Button.jsx'
 import { defaultMenu } from './menu.js'
 function Brand({ link, asset }) {
   return (
-    <a className="brand" {...link('index')} aria-label="HIMSISFO UNSIA — Beranda">
-      <img className="logo-mark" src={asset('img/HIMSISFO.png')} alt="" />
+    <a className="brand" {...link('index')} aria-label="Beranda HIMSISFO UNSIA">
+      <img className="logo-mark" src={asset('img/HIMSISFO.webp')} alt="" />
       <span className="logo-text">
         HIMSISFO<small>Universitas Siber Asia</small>
       </span>
@@ -54,7 +54,7 @@ function MobileMenu({ menu, link, asset, active }) {
         <p>
           <strong>Connect, Create, Empower.</strong>
           <br />
-          Ruang layanan mahasiswa PJJ Sistem Informasi UNSIA — kapan pun kamu sempat.
+          Ruang layanan mahasiswa PJJ Sistem Informasi UNSIA.
         </p>
       </div>
     </div>

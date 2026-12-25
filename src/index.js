@@ -1,6 +1,11 @@
 export { default as PageShell } from './layout/PageShell.jsx'
 export { default as Header } from './layout/Header.jsx'
 export { default as Footer } from './layout/Footer.jsx'
-export { default as IconSprite } from './icons/IconSprite.jsx'
+export { default as IconSprite, Icon } from './icons/IconSprite.jsx'
 export { Button, LinkButton } from './components/Button.jsx'
 export { Badge, Card, Container, Field } from './components/Elements.jsx'
+
+export { default as PortalArt } from './layout/PortalArt.jsx'
+export { default as PageHero } from './layout/PageHero.jsx'
+export { features } from './layout/menu.js'
+export { formatPageTitle } from './layout/pageTitle.js'

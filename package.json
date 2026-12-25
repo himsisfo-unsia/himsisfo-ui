@@ -1,6 +1,6 @@
 {
   "name": "@himsisfo/ui",
-  "version": "1.0.1",
+  "version": "1.3.4",
   "private": true,
   "type": "module",
   "exports": {
@@ -16,5 +16,8 @@
   },
   "scripts": {
     "test": "node --test"
+  },
+  "dependencies": {
+    "react-icons": "^5.7.0"
   }
 }

@@ -12,9 +12,9 @@
   ::view-transition-group(site-header) { animation: none; z-index: 1; }
   ::view-transition-old(site-header) { display: none; }
   ::view-transition-new(site-header) { animation: none; mix-blend-mode: normal; }
-  /* Keep the shell still. Only the incoming text and panel fade in. */
-  html.page-enter .menu-layout,
-  html.page-enter main:not(:has(> .menu-hero)) {
+  /* Keep the shell still. Only non-portal incoming layouts use the fallback fade. */
+  html.page-enter .menu-layout:not(.portal-hero .menu-layout),
+  html.page-enter main:not(:has(> .menu-hero, > .portal-hero)) {
     animation: page-arrive var(--page-duration) ease-out;
   }
   @keyframes page-arrive { from { opacity: .82; } to { opacity: 1; } }

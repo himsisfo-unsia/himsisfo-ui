@@ -15,7 +15,8 @@ test('Setiap rute menu unik dan memiliki label', () => {
 })
 test('Ekspor publik dan sumber CSS tersedia', () => {
   for (const [,name] of source('index.js').matchAll(/from '(.+?)'/g)) assert.ok(source(name))
-  for (const name of ['base','site','pages','motion','theme','reset','panduan']) assert.ok(source('styles/'+name+'.css'))
+  for (const name of ['base','site','pages','motion','theme','reset','panduan','portal']) assert.ok(source('styles/'+name+'.css'))
+  assert.match(source('index.js'), /PageHero/)
   assert.match(source('styles/theme.css'),/data-theme="dark"/)
 })
 test('Skrip klasik dapat diparse tanpa modul', () => {

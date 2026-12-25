@@ -1,3 +1,5 @@
+export const features = { kegiatan: false, karya: false, rekrutmen: true }
+
 export const defaultMenu = [
   ['index', 'Beranda'],
   ['akademik', 'Akademik'],
@@ -6,5 +8,4 @@ export const defaultMenu = [
   ['karya', 'Karya', 'Karya Mahasiswa'],
   ['tentang', 'Tentang', 'Tentang HIMA'],
   ['pedoman', 'Pedoman', 'Pedoman Sikap'],
-  ['rekrutmen', 'Gabung', 'Rekrutmen dan Kaderisasi'],
-]
+].filter(([name]) => features[name] !== false)

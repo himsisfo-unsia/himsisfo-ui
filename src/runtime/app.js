@@ -160,6 +160,7 @@
           c.setAttribute("aria-pressed", c === chip ? "true" : "false");
         });
         applyFilters(group);
+        if (group === "redaksi") history.replaceState(null, "", "#" + (chip.dataset.filter === "all" ? "tulisan" : chip.dataset.filter));
       });
     });
 
@@ -184,10 +185,12 @@
     // dukung ?kategori=... untuk tautan langsung
     var params = new URLSearchParams(window.location.search);
     var groupParam = params.get("g");
-    if (groupParam) {
+    if (groupParam && /^[a-z-]+$/.test(groupParam)) {
       var bar = $('[data-filter-group="' + groupParam + '"]');
       if (bar) {
         var wanted = params.get("f") || "all";
+        if (groupParam === "redaksi" && wanted === "kritik") wanted = "opini";
+        if (groupParam === "redaksi" && wanted === "liputan") wanted = "kabar";
         $$(".chip", bar).forEach(function (c) {
           c.setAttribute("aria-pressed", c.getAttribute("data-filter") === wanted ? "true" : "false");
         });
@@ -274,11 +277,24 @@
      ------------------------------------------------------------------------ */
   function followLegacyLink() {
     var key = location.hash.slice(1);
-    if (!key) return;
-    var target = $("a[data-legacy]").find(function (a) {
+
+    var target = $$("a[data-legacy]").find(function (a) {
       return a.dataset.legacy === key;
     });
-    if (target) location.replace(target.href);
+    if (target) return location.replace(target.href);
+    var redirect = $("a[data-category-redirect]");
+    if (redirect) return location.replace(redirect.href);
+    var bar = $('[data-filter-group="redaksi"]');
+    if (!bar) return;
+    var chips = $$(".chip", bar);
+    var selected = chips.find(function (chip) { return chip.dataset.filter === key; });
+    if (!selected && key !== 'tulisan') return;
+    chips.forEach(function (chip) {
+      chip.setAttribute('aria-pressed', String(chip === (selected || chips[0])));
+    });
+    applyFilters('redaksi');
+    $("#tulisan").scrollIntoView({behavior:'instant'});
+    if (selected) bar.scrollLeft = selected.offsetLeft - chips[0].offsetLeft;
   }
   window.addEventListener("hashchange", followLegacyLink);
   followLegacyLink();
@@ -408,10 +424,22 @@
   /* ------------------------------------------------------------------------
      Init
      ------------------------------------------------------------------------ */
+  var join = $(".join-float");
+  if (join) {
+    var lastY = window.scrollY;
+    window.addEventListener("scroll", function () {
+      var y = Math.max(0, window.scrollY);
+      if (Math.abs(y - lastY) < 10 && y > 40) return;
+      join.classList.toggle("compact", y > 40 && y > lastY);
+      lastY = y;
+    }, { passive: true });
+  }
+
   initTheme();
   initHeader();
   initMobileMenu();
   initFilters();
+  if ($('[data-filter-group="redaksi"]')) applyFilters("redaksi");
   initTabs();
 
   initForms();

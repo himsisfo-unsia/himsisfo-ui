@@ -1,0 +1,734 @@
+/* ==========================================================================
+   Unified Portal Hero — HIMSISFO UNSIA (Uniform Height & Precision Emblems)
+   ========================================================================== */
+
+.portal-hero.on-dark {
+  --hero-glow-a: rgba(6, 182, 212, 0.28);
+  --hero-glow-b: rgba(168, 85, 247, 0.22);
+  --hero-glow-c: rgba(163, 230, 53, 0.12);
+  --hero-edge: linear-gradient(
+    90deg,
+    rgba(6, 182, 212, 0.08),
+    rgba(34, 211, 238, 0.55) 28%,
+    rgba(163, 230, 53, 0.72) 55%,
+    rgba(168, 85, 247, 0.45) 82%,
+    rgba(6, 182, 212, 0.08)
+  );
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse 56% 74% at 78% 38%, var(--hero-glow-a), transparent 64%),
+    radial-gradient(ellipse 46% 60% at 14% 10%, var(--hero-glow-b), transparent 66%),
+    radial-gradient(ellipse 42% 48% at 54% 98%, var(--hero-glow-c), transparent 62%),
+    linear-gradient(162deg, #07172d 0%, var(--navy) 52%, #0d2748 100%);
+  color: var(--ice);
+  padding: 0;
+  border-bottom: 1px solid rgba(184, 232, 255, 0.18);
+}
+
+/* Harmonized per-topic aura accents */
+.portal-hero[data-topic='beranda'] {
+  --hero-glow-a: rgba(6, 182, 212, 0.34);
+  --hero-glow-b: rgba(168, 85, 247, 0.24);
+  --hero-glow-c: rgba(163, 230, 53, 0.16);
+}
+.portal-hero[data-topic='akademik'],
+.portal-hero[data-topic='kontak'] {
+  --hero-glow-a: rgba(6, 182, 212, 0.32);
+  --hero-glow-b: rgba(45, 212, 191, 0.2);
+}
+.portal-hero[data-topic='aspirasi'],
+.portal-hero[data-topic='pedoman'] {
+  --hero-glow-a: rgba(45, 212, 191, 0.28);
+  --hero-glow-b: rgba(6, 182, 212, 0.22);
+  --hero-glow-c: rgba(163, 230, 53, 0.18);
+}
+.portal-hero[data-topic='redaksi'],
+.portal-hero[data-topic='kirim'] {
+  --hero-glow-a: rgba(168, 85, 247, 0.3);
+  --hero-glow-b: rgba(6, 182, 212, 0.24);
+}
+.portal-hero[data-topic='karya'],
+.portal-hero[data-topic='desain'] {
+  --hero-glow-a: rgba(45, 212, 191, 0.3);
+  --hero-glow-b: rgba(168, 85, 247, 0.24);
+}
+.portal-hero[data-topic='kegiatan'],
+.portal-hero[data-topic='rekrutmen'],
+.portal-hero[data-topic='tentang'] {
+  --hero-glow-a: rgba(34, 211, 238, 0.3);
+  --hero-glow-b: rgba(45, 212, 191, 0.22);
+  --hero-glow-c: rgba(163, 230, 53, 0.14);
+}
+
+/* Precision architectural dot grid */
+.portal-hero::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-image:
+    radial-gradient(circle, rgba(141, 238, 255, 0.24) 1px, transparent 1.35px),
+    linear-gradient(125deg, transparent 42%, rgba(34, 211, 238, 0.05) 54%, transparent 66%);
+  background-size: 24px 24px, 100% 100%;
+  -webkit-mask-image: radial-gradient(ellipse 88% 85% at 62% 42%, #000 22%, transparent 82%);
+  mask-image: radial-gradient(ellipse 88% 85% at 62% 42%, #000 22%, transparent 82%);
+}
+
+/* Energized horizon line at the bottom edge of every hero */
+.portal-hero::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 2px;
+  background: var(--hero-edge);
+  pointer-events: none;
+  z-index: 2;
+}
+
+.portal-beam {
+  position: absolute;
+  inset: -20% -10% auto auto;
+  width: min(62vw, 760px);
+  height: min(62vw, 680px);
+  border-radius: 50%;
+  background: radial-gradient(
+    circle at 50% 50%,
+    rgba(34, 211, 238, 0.14),
+    rgba(163, 230, 53, 0.06) 44%,
+    transparent 70%
+  );
+  pointer-events: none;
+  z-index: -1;
+  transform: translate3d(8%, -14%, 0);
+}
+
+/* ==========================================================================
+   Strictly Uniform Stage Geometry (Same Height Across All 12 Pages)
+   ========================================================================== */
+.portal-hero .portal-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 55%) minmax(0, 45%);
+  align-items: center;
+  grid-template-rows: auto;
+  gap: clamp(20px, 3vw, 44px);
+  width: min(100% - 2 * var(--gutter), var(--container));
+  padding-inline: 0;
+  padding-block: 42px;
+  min-height: 444px;
+  background: none;
+}
+.portal-hero .portal-copy {
+  padding: 0;
+  align-self: center;
+  background: none;
+}
+
+.portal-back {
+  margin-bottom: 12px;
+}
+.portal-back .breadcrumb {
+  margin-bottom: 0;
+}
+.portal-back > a {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 32px;
+  padding: 2px 11px 2px 9px;
+  border-radius: var(--r-pill);
+  border: 1px solid rgba(184, 232, 255, 0.22);
+  background: rgba(255, 255, 255, 0.05);
+  color: var(--sky);
+  font-size: 0.8rem;
+  font-weight: 600;
+  transition: color 180ms var(--ease-out), border-color 180ms var(--ease-out),
+    background-color 180ms var(--ease-out), transform 180ms var(--ease-out);
+}
+
+/* Unified Hero Kicker Pill with Live Pulse Beacon */
+.portal-hero .portal-kicker {
+  position: relative;
+  padding: 6px 14px 6px 12px;
+  border-radius: var(--r-pill);
+  border: 1px solid rgba(163, 230, 53, 0.34);
+  background: linear-gradient(90deg, rgba(163, 230, 53, 0.12), rgba(34, 211, 238, 0.08));
+  color: var(--c-lime-400);
+  font-size: 0.69rem;
+  letter-spacing: 0.13em;
+  line-height: 1.25;
+  max-width: 100%;
+}
+.portal-hero .portal-kicker::before {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--c-lime-500);
+  box-shadow: 0 0 12px rgba(163, 230, 53, 0.85);
+}
+.portal-hero .portal-kicker::after {
+  content: '';
+  position: absolute;
+  left: 12px;
+  top: 50%;
+  width: 8px;
+  height: 8px;
+  margin-top: -4px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(163, 230, 53, 0.78);
+  pointer-events: none;
+  animation: portal-beacon 2.6s var(--ease-out) infinite;
+}
+
+/* Unified Display Heading (Exact Same Scale on Every Page) */
+.portal-hero h1 {
+  margin: 16px 0 0;
+  max-width: 16ch;
+  font: 700 clamp(2.35rem, 4.15vw, 3.75rem) / 1.06 var(--font-display);
+  letter-spacing: -0.048em;
+  color: var(--ice);
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
+.portal-hero h1 span {
+  color: var(--aqua);
+  background: linear-gradient(100deg, #38e8ff 0%, var(--aqua) 52%, var(--c-lime-400) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* Kinetic Reform Accent Bar */
+.portal-accent-bar {
+  display: block;
+  width: 76px;
+  height: 3px;
+  margin-top: 16px;
+  border-radius: var(--r-pill);
+  background: linear-gradient(90deg, var(--c-lime-500) 0%, var(--sky) 58%, var(--orchid) 100%);
+  transform-origin: left center;
+}
+
+.portal-hero .menu-summary,
+.portal-hero .portal-summary {
+  min-height: 0;
+  margin-top: 14px;
+  max-width: 52ch;
+  font-size: clamp(0.96rem, 1.15vw, 1.06rem);
+  line-height: 1.64;
+  color: var(--cloud);
+}
+
+.portal-hero .menu-actions,
+.portal-hero .portal-actions {
+  gap: 12px 20px;
+  margin-top: 22px;
+}
+.portal-hero .portal-actions .btn {
+  transition: transform 140ms var(--ease-out), background-color 180ms ease,
+    box-shadow 200ms var(--ease-out);
+}
+.portal-hero .portal-actions .btn:active {
+  transform: scale(0.97);
+}
+.portal-hero .portal-actions a:not(.btn) {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  color: var(--ice);
+  font-weight: 600;
+  font-size: 0.92rem;
+  transition: color 180ms var(--ease-out), transform 180ms var(--ease-out);
+}
+.portal-hero .portal-chips {
+  margin-top: 18px;
+}
+
+/* Precision Artwork Stage (Locked Uniform Height Across All 12 Pages) */
+.portal-art-stage {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 0;
+}
+.portal-art {
+  display: block;
+  color: var(--sky);
+  width: 100%;
+  height: 320px;
+  max-height: 320px;
+  pointer-events: none;
+  filter: drop-shadow(0 18px 34px rgba(3, 14, 30, 0.45));
+}
+
+/* Ambient purposeful motion inside PortalArt (GPU compositor friendly) */
+.portal-art .portal-emblem {
+  animation: portal-float 6s ease-in-out infinite;
+  will-change: transform;
+}
+.portal-art .portal-ring-outer {
+  transform-origin: 0 0;
+  animation: portal-spin 42s linear infinite;
+}
+.portal-art .portal-ring-inner {
+  transform-origin: 0 0;
+  animation: portal-spin-rev 64s linear infinite;
+}
+.portal-art .portal-trace-flow {
+  animation: portal-flow 10s linear infinite;
+}
+.portal-art .portal-node-1 {
+  animation: portal-twinkle 3.2s ease-in-out infinite;
+}
+.portal-art .portal-node-2 {
+  animation: portal-twinkle 3.8s ease-in-out 0.9s infinite;
+}
+.portal-art .portal-node-3 {
+  animation: portal-twinkle 4.2s ease-in-out 1.7s infinite;
+}
+.portal-art .portal-beacon-node {
+  animation: portal-twinkle 2.6s ease-in-out infinite;
+}
+
+/* ==========================================================================
+   Unified Single-Row Bottom Dock (Identical Height Across All 12 Heroes)
+   ========================================================================== */
+.portal-dock {
+  position: relative;
+  z-index: 1;
+  border-top: 1px solid rgba(184, 232, 255, 0.2);
+  padding-block: 16px 20px;
+  min-height: 94px;
+  display: flex;
+  align-items: center;
+}
+
+.portal-dock-grid {
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(var(--dock-cols, 3), minmax(0, 1fr));
+  gap: 10px;
+  align-items: stretch;
+}
+
+.portal-dock-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 56px;
+  padding: 10px 14px;
+  border-radius: var(--r-sm);
+  border: 1px solid rgba(184, 232, 255, 0.16);
+  background: rgba(255, 255, 255, 0.045);
+  color: var(--ice);
+  font-size: 0.86rem;
+  line-height: 1.3;
+  min-width: 0;
+  transition: color 180ms var(--ease-out), background-color 180ms var(--ease-out),
+    border-color 180ms var(--ease-out), transform 180ms var(--ease-out);
+}
+.portal-dock-item.is-centered {
+  justify-content: center;
+  font-weight: 600;
+}
+.portal-dock-item > .icon {
+  width: 18px;
+  height: 18px;
+  color: var(--sky);
+  flex: none;
+  transition: color 180ms var(--ease-out), transform 180ms var(--ease-out);
+}
+.portal-dock-item > .icon.dock-trail {
+  width: 15px;
+  height: 15px;
+  margin-left: auto;
+  opacity: 0.72;
+}
+.portal-dock-item .dock-text {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.portal-dock-item .dock-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  min-width: 0;
+}
+.portal-dock-item .dock-meta strong {
+  color: var(--ice);
+  font-size: 0.84rem;
+  font-weight: 600;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.portal-dock-item .dock-meta span {
+  color: var(--cloud);
+  font-size: 0.74rem;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.portal-dock-item .dock-tag {
+  margin-left: auto;
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  letter-spacing: 0.08em;
+  color: rgba(203, 213, 225, 0.75);
+  text-transform: uppercase;
+  flex: none;
+}
+.portal-dock-item .dock-logo {
+  width: 22px;
+  height: 22px;
+  object-fit: contain;
+  flex: none;
+}
+
+/* Single-row recruitment dock form */
+.portal-dock .join-form {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  flex-wrap: nowrap;
+  gap: 12px;
+  padding: 0;
+  margin: 0;
+  background: none;
+  border: 0;
+  border-radius: 0;
+  color: var(--ice);
+}
+.portal-dock .join-form label {
+  font-size: 0.86rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.portal-dock .join-form .select {
+  width: min(100%, 300px);
+  height: 44px;
+  min-height: 44px;
+  padding-block: 6px;
+}
+.portal-dock .join-form .btn {
+  min-height: 44px;
+  padding-inline: 18px;
+  white-space: nowrap;
+}
+.portal-dock .join-form p {
+  margin: 0 0 0 auto;
+  font-size: 0.8rem;
+  color: var(--cloud);
+  text-align: right;
+  white-space: nowrap;
+}
+
+/* Hover interactions gated strictly to fine pointers */
+@media (hover: hover) and (pointer: fine) {
+  .portal-back > a:hover {
+    color: var(--c-lime-400);
+    border-color: rgba(163, 230, 53, 0.45);
+    background: rgba(163, 230, 53, 0.1);
+    transform: translateX(-2px);
+  }
+  .portal-hero .portal-actions .btn-primary:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 10px 26px -10px rgba(163, 230, 53, 0.6);
+  }
+  .portal-hero .portal-actions a:not(.btn):hover {
+    color: var(--c-lime-400);
+    text-decoration: underline;
+    text-underline-offset: 5px;
+    transform: translateX(2px);
+  }
+  a.portal-dock-item:hover {
+    background: rgba(102, 233, 237, 0.13);
+    border-color: rgba(163, 230, 53, 0.55);
+    color: var(--c-lime-400);
+    transform: translateY(-2px);
+  }
+  a.portal-dock-item:hover > .icon {
+    color: var(--c-lime-500);
+    transform: scale(1.06);
+  }
+}
+
+/* ==========================================================================
+   Hero Entrance Choreography (Non-uniform wave, GPU transform & opacity only)
+   ========================================================================== */
+@keyframes portal-fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@keyframes portal-rise-lead {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+@keyframes portal-rise {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+@keyframes portal-rise-sm {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+@keyframes portal-draw-x {
+  from {
+    opacity: 0;
+    transform: scaleX(0);
+  }
+  to {
+    opacity: 1;
+    transform: scaleX(1);
+  }
+}
+@keyframes portal-art-enter {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+@keyframes portal-float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+@keyframes portal-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+@keyframes portal-spin-rev {
+  from {
+    transform: rotate(360deg);
+  }
+  to {
+    transform: rotate(0deg);
+  }
+}
+@keyframes portal-flow {
+  from {
+    stroke-dashoffset: 0;
+  }
+  to {
+    stroke-dashoffset: -100;
+  }
+}
+@keyframes portal-twinkle {
+  0%,
+  100% {
+    opacity: 0.48;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+@keyframes portal-beacon {
+  0% {
+    opacity: 0.85;
+    transform: scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(2.5);
+  }
+}
+
+.portal-hero .portal-back,
+.portal-hero .portal-kicker {
+  animation: portal-fade 380ms var(--ease-out) both;
+}
+.portal-hero h1 {
+  animation: portal-rise-lead 560ms var(--ease-out) both;
+}
+.portal-hero .portal-accent-bar {
+  animation: portal-draw-x 440ms var(--ease-out) 150ms both;
+}
+.portal-hero .portal-summary {
+  animation: portal-rise 480ms var(--ease-out) 75ms both;
+}
+.portal-hero .portal-actions,
+.portal-hero .portal-chips {
+  animation: portal-rise-sm 460ms var(--ease-out) 130ms both;
+}
+.portal-hero .portal-art-stage {
+  animation: portal-art-enter 600ms var(--ease-out) 85ms both;
+}
+.portal-hero .portal-dock {
+  animation: portal-rise-sm 460ms var(--ease-out) 170ms both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .portal-hero .portal-back,
+  .portal-hero .portal-kicker,
+  .portal-hero h1,
+  .portal-hero .portal-accent-bar,
+  .portal-hero .portal-summary,
+  .portal-hero .portal-actions,
+  .portal-hero .portal-chips,
+  .portal-hero .portal-art-stage,
+  .portal-hero .portal-dock {
+    animation: portal-fade 220ms ease-out 0ms both;
+  }
+  .portal-hero .portal-kicker::after,
+  .portal-art .portal-emblem,
+  .portal-art .portal-ring-outer,
+  .portal-art .portal-ring-inner,
+  .portal-art .portal-trace-flow,
+  .portal-art .portal-node,
+  .portal-art .portal-beacon-node {
+    animation: none;
+  }
+}
+
+@media (forced-colors: active) {
+  .portal-hero h1 span {
+    -webkit-text-fill-color: currentColor;
+  }
+}
+
+/* Reading pages shared styles */
+.reader-page,
+.reading-page {
+  background: linear-gradient(180deg, #1aa4ce14, transparent 440px), var(--bg);
+}
+.reader-page .reader-nav a,
+.reading-page .reading-nav a {
+  text-underline-offset: 5px;
+}
+.reader-page .reader-title,
+.article-read h1 {
+  text-wrap: balance;
+  letter-spacing: -0.04em;
+}
+.reader-page .reader-title::after,
+.article-read h1::after {
+  content: '';
+  display: block;
+  width: 74px;
+  height: 4px;
+  border-radius: 4px;
+  margin-top: 22px;
+  background: linear-gradient(90deg, #1475ac 65%, #29b9ac 65%);
+}
+
+/* Responsive alignment */
+@media (max-width: 1080px) {
+  .portal-dock-grid[style*='--dock-cols:5'],
+  .portal-dock-grid[style*='--dock-cols:4'] {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .portal-dock .join-form {
+    flex-wrap: wrap;
+  }
+  .portal-dock .join-form p {
+    margin-left: 0;
+    text-align: left;
+    white-space: normal;
+  }
+}
+@media (max-width: 900px) {
+  .portal-hero .portal-grid {
+    grid-template-columns: minmax(0, 56%) minmax(0, 44%);
+    min-height: 360px;
+    padding-block: 34px;
+    gap: 20px;
+  }
+  .portal-hero .portal-copy {
+    background: none;
+    padding: 0;
+  }
+  .portal-art {
+    height: 260px;
+    max-height: 260px;
+  }
+}
+@media (max-width: 760px) {
+  .portal-hero .portal-grid {
+    grid-template-columns: minmax(0, 1fr);
+    min-height: 0;
+    gap: 18px;
+    padding-block: 28px 18px;
+  }
+  .portal-hero h1 {
+    font-size: clamp(2rem, 8.6vw, 2.95rem);
+  }
+  .portal-art {
+    height: clamp(180px, 50vw, 236px);
+    max-height: 236px;
+  }
+  .portal-dock {
+    min-height: 0;
+    padding-block: 14px 18px;
+  }
+  .portal-dock-grid {
+    grid-template-columns: minmax(0, 1fr) !important;
+    gap: 8px;
+  }
+  .portal-dock-grid.is-shortcuts-mobile {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  }
+  .portal-dock-grid.is-shortcuts-mobile > :last-child {
+    justify-content: flex-start;
+    padding-inline-start: clamp(12px, 6vw, 30px);
+    grid-column: 1 / -1;
+  }
+  .portal-dock .join-form {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .portal-dock .join-form .select {
+    width: 100%;
+  }
+}
+@media (max-width: 380px) {
+  .portal-hero .portal-actions .btn {
+    padding-inline: 14px;
+    font-size: 0.86rem;
+  }
+  .portal-dock-item {
+    font-size: 0.8rem;
+    padding: 9px 11px;
+  }
+}
